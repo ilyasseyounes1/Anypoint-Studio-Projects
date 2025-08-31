@@ -9,20 +9,7 @@ http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/htt
 	<!-- Welcome Flow -->
 	<flow name="welcome-flow" doc:id="4c863cf3-7cbb-4507-95b4-6a4e7c7d73c8">
 		<http:listener doc:name="GET /" config-ref="HTTP_Listener_config" path="/" allowedMethods="GET"/>
-		<set-payload value='#[{
-			"message": "Welcome to Weather &amp; News Aggregator API",
-			"version": "${app.version}",
-			"mockMode": ${app.enableMockMode},
-			"endpoints": {
-				"weather": "/weather/{city}",
-				"news": "/news/{category}",
-				"users": "/users/{id}",
-				"dashboard": "/dashboard/{city}/{category}",
-				"batch": "/weather/batch",
-				"health": "/health"
-			},
-			"timestamp": now() as String
-		}]' doc:name="Set Welcome Payload" />
+		<set-payload value='payload' doc:name="Set Welcome Payload" />
 		<set-property propertyName="Content-Type" value="application/json" doc:name="Set Content Type" />
 	</flow>
 
